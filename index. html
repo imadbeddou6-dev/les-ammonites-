@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Ammonites (Ammonoidea) - Présentation Scientifique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fossil-brown: #8B4513;
+            --deep-ocean: #1e3a5f;
+            --shell-gold: #d4af37;
+            --cream: #f5f5dc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        @keyframes spiral {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-spiral { animation: spiral 20s linear infinite; }
+        .animate-slide-in { animation: slideIn 0.8s ease-out forwards; }
+        
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 5px;
+        }
+        
+        /* Interactive Elements */
+        .suture-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 3s ease-in-out forwards;
+        }
+        
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+        
+        .morph-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .morph-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid #d4af37;
+            margin-left: 1rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background: #d4af37;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #d4af37;
+        }
+        
+        /* Stratigraphy Grid */
+        .biozone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        /* Parallax Background */
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background-image: url('https://kimi-web-img.moonshot.cn/img/www.dinosaursrocksuperstore.com/51fd7839d0a9dd1931f268b785e1be8ccb8dca90.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: sepia(100%) hue-rotate(10deg);
+        }
+        
+        /* Text Selection */
+        ::selection {
+            background: rgba(212, 175, 55, 0.3);
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Parallax Background -->
+    <div class="parallax-bg" id="parallaxBg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-yellow-600/30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-800 flex items-center justify-center animate-spiral">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2a8 8 0 110 16 8 8 0 010-16z"/>
+                    </svg>
+                </div>
+                <span class="font-cinzel text-xl font-bold text-yellow-500">Ammonoidea</span>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="#intro" class="hover:text-yellow-400 transition-colors">Introduction</a>
+                <a href="#morphologie" class="hover:text-yellow-400 transition-colors">Morphologie</a>
+                <a href="#ontogenie" class="hover:text-yellow-400 transition-colors">Ontogénie</a>
+                <a href="#ecologie" class="hover:text-yellow-400 transition-colors">Écologie</a>
+                <a href="#evolution" class="hover:text-yellow-400 transition-colors">Évolution</a>
+                <a href="#biostrat" class="hover:text-yellow-400 transition-colors">Biostratigraphie</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="intro" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-900/20 to-slate-900/80"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-6 animate-slide-in">
+                <div class="inline-block px-4 py-1 rounded-full bg-yellow-500/20 border border-yellow-500/50 text-yellow-400 text-sm font-semibold mb-2">
+                    Céphalopodes Éteints • Dévonien - Crétacé
+                </div>
+                <h1 class="font-cinzel text-5xl md:text-7xl font-bold leading-tight bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600">
+                    Les Ammonites
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-blue-200 font-light italic">
+                    Ammonoidea : Forme, Fonction et Évolution à travers 350 millions d'années
+                </h2>
+                <p class="text-lg text-gray-300 leading-relaxed max-w-xl">
+                    Mollusques céphalopodes marins caractérisés par leur coquille enroulée en spire plane, 
+                    séparée en chambres par des septa complexes. Groupés dans la sous-classe Ammonoidea, 
+                    ils dominent les écosystèmes marins du Paléozoïque au Mésozoïque avant leur extinction 
+                    à la limite Crétacé-Paléogène.
+                </p>
+                <div class="flex space-x-4 pt-4">
+                    <button onclick="document.getElementById('morphologie').scrollIntoView({behavior: 'smooth'})" 
+                            class="px-8 py-3 bg-gradient-to-r from-yellow-600 to-yellow-700 rounded-full font-semibold hover:shadow-lg hover:shadow-yellow-500/50 transition-all transform hover:scale-105">
+                        Explorer la morphologie
+                    </button>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <div class="absolute inset-0 bg-yellow-500/20 rounded-full blur-3xl animate-pulse"></div>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.dinosaursrocksuperstore.com/51fd7839d0a9dd1931f268b785e1be8ccb8dca90.jpg" 
+                     alt="Ammonite Jurassique" 
+                     class="relative z-10 w-full max-w-md mx-auto rounded-2xl shadow-2xl border-4 border-yellow-600/30 animate-float object-cover">
+                <div class="absolute -bottom-4 -right-4 bg-slate-800/90 p-4 rounded-lg border border-yellow-500/30 backdrop-blur-sm">
+                    <p class="text-sm text-yellow-400 font-cinzel font-bold">Ammonite du Jurassique</p>
+                    <p class="text-xs text-gray-400">Coquille planispirale typique</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section 2: Morphologie et Anatomie -->
+    <section id="morphologie" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold text-yellow-400 mb-4">Morphologie et Anatomie</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">Architecture complexe de la coquille et innovations structurelles</p>
+            </div>
+
+            <!-- Schema Interactif -->
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <div class="glass-panel rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-full blur-2xl group-hover:bg-yellow-500/20 transition-all"></div>
+                    <h3 class="font-cinzel text-2xl font-bold text-yellow-300 mb-6">Anatomie de la Coquille</h3>
+                    <img src="https://kimi-web-img.moonshot.cn/img/i0.wp.com/ebcabd48a48bb0f4c7c560196705684844d47453.jpg" 
+                         alt="Schéma anatomique ammonite" 
+                         class="w-full rounded-lg mb-6 shadow-lg">
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3 p-3 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors cursor-pointer" onclick="highlightFeature('phragmocone')">
+                            <div class="w-2 h-2 rounded-full bg-yellow-500 mt-2"></div>
+                            <div>
+                                <h4 class="font-bold text-yellow-200">Phragmocône</h4>
+                                <p class="text-sm text-gray-400">Partie cloisonnée de la coquille contenant les loges (chambres) remplies de gaz/liquide pour le contrôle de la flottabilité.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors cursor-pointer" onclick="highlightFeature('septa')">
+                            <div class="w-2 h-2 rounded-full bg-blue-500 mt-2"></div>
+                            <div>
+                                <h4 class="font-bold text-blue-200">Septa</h4>
+                                <p class="text-sm text-gray-400">Cloisons calcaires séparant les chambres. Leur intersection avec la paroi externe forme la ligne de suture, caractère diagnostique majeur.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors cursor-pointer" onclick="highlightFeature('siphon')">
+                            <div class="w-2 h-2 rounded-full bg-green-500 mt-2"></div>
+                            <div>
+                                <h4 class="font-bold text-green-200">Siphon (Siphuncle)</h4>
+                                <p class="text-sm text-gray-400">Tube reliant les chambres, traversant les septa par les foramen. Régule la pression des fluides et la flottabilité.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Types de Sutures -->
+                <div class="space-y-6">
+                    <div class="glass-panel rounded-2xl p-8">
+                        <h3 class="font-cinzel text-2xl font-bold text-yellow-300 mb-6">Évolution des Sutures</h3>
+                        <p class="text-gray-300 mb-6">La complexité croissante des lignes de suture constitue l'un des critères systématiques les plus importants, reflétant l'évolution des ammonites à travers les ères géologiques.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="morph-card bg-slate-800/50 p-4 rounded-xl border-l-4 border-green-500">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold text-green-400">Type Goniatitique</h4>
+                                    <span class="text-xs bg-green-900/50 px-2 py-1 rounded text-green-300">Dévonien-Permien</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Sutures simples avec lobes et selles arrondis, peu découpés. Forme en "V" doux.</p>
+                            </div>
+                            
+                            <div class="morph-card bg-slate-800/50 p-4 rounded-xl border-l-4 border-yellow-500">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold text-yellow-400">Type Ceratitique</h4>
+                                    <span class="text-xs bg-yellow-900/50 px-2 py-1 rounded text-yellow-300">Trias</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Lobes dentelés ou frangés, selles arrondies et lisses. Complexité intermédiaire.</p>
+                            </div>
+                            
+                            <div class="morph-card bg-slate-800/50 p-4 rounded-xl border-l-4 border-red-500">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold text-red-400">Type Ammonitique</h4>
+                                    <span class="text-xs bg-red-900/50 px-2 py-1 rounded text-red-300">Jurassique-Crétacé</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Sutures extrêmement complexes, fortement découpées avec lobes et selles frondés. Grande complexité fractale.</p>
+                            </div>
+                        </div>
+                        
+                        <img src="https://kimi-web-img.moonshot.cn/img/natmus.humboldt.edu/542ee17dae963548b10f926c6fa271269402c175.jpg" 
+                             alt="Types de sutures" 
+                             class="mt-6 w-full rounded-lg shadow-lg opacity-90 hover:opacity-100 transition-opacity">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Variations Morphologiques -->
+            <div class="glass-panel rounded-2xl p-8 mb-12">
+                <h3 class="font-cinzel text-2xl font-bold text-yellow-300 mb-8 text-center">Diversité Morphologique</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center group">
+                        <div class="w-full h-48 bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl mb-4 flex items-center justify-center overflow-hidden relative">
+                            <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/76d1ff0fe0d27f825ecfe630145791c483ea59dd.jpg" 
+                                 alt="Forme planispirale" 
+                                 class="w-32 h-32 object-contain transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-yellow-500/0 group-hover:bg-yellow-500/10 transition-colors"></div>
+                        </div>
+                        <h4 class="font-bold text-lg text-yellow-200">Planispirale Involute</h4>
+                        <p class="text-sm text-gray-400 mt-2">Enroulement serré (oxycone), forme discoidale hydrodynamique pour une nage active.</p>
+                    </div>
+                    
+                    <div class="text-center group">
+                        <div class="w-full h-48 bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl mb-4 flex items-center justify-center overflow-hidden relative">
+                            <img src="https://kimi-web-img.moonshot.cn/img/media.invisioncic.com/37a65338017891af3e80c7dfcb76a348d65dd7e5.jpg" 
+                                 alt="Forme evolute" 
+                                 class="w-32 h-32 object-contain transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h4 class="font-bold text-lg text-yellow-200">Planispirale Evolute</h4>
+                        <p class="text-sm text-gray-400 mt-2">Enroulement lâche montrant les tours internes, plus stable mais moins rapide.</p>
+                    </div>
+                    
+                    <div class="text-center group">
+                        <div class="w-full h-48 bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl mb-4 flex items-center justify-center overflow-hidden relative">
+                            <img src="https://kimi-web-img.moonshot.cn/img/i0.wp.com/1b13c687019b709706bb01e6f6df32e77af3d250.jpg" 
+                                 alt="Hétéromorphe" 
+                                 class="w-32 h-32 object-contain transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h4 class="font-bold text-lg text-yellow-200">Hétéromorphes</h4>
+                        <p class="text-sm text-gray-400 mt-2">Formes non spiralées (Baculites droites, Nipponites irrégulières), adaptations écologiques spécialisées du Crétacé.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Ontogénie et Dimorphisme -->
+    <section id="ontogenie" class="py-20 bg-slate-900/50 relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold text-yellow-400 mb-4">Ontogénie et Dimorphisme Sexuel</h2>
+                <p class="text-xl text-gray-400">Croissance et différenciation des populations</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="glass-panel rounded-2xl p-8 border-l-4 border-purple-500">
+                        <h3 class="font-cinzel text-2xl font-bold text-purple-300 mb-4">Développement Ontogénétique</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-400 font-bold">1.</span>
+                                <span><strong>Stade larvaire :</strong> Coquille minuscule (protoconque), planctonique, dispersion passive.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-400 font-bold">2.</span>
+                                <span><strong>Stade juvénile :</strong> Ajout progressif de chambres, modification de la sculpture (costulation).</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-400 font-bold">3.</span>
+                                <span><strong>Stade adulte :</strong> Formation de la loge d'habitation (body chamber), modifications de l'ouverture (aperture).</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-8 border-l-4 border-pink-500">
+                        <h3 class="font-cinzel text-2xl font-bold text-pink-300 mb-4">Dimorphisme Sexuel</h3>
+                        <p class="text-gray-300 mb-4">Deux morphotypes distincts interprétés comme différenciation sexuelle :</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-800/50 p-4 rounded-lg text-center">
+                                <h4 class="font-bold text-blue-300 mb-2">Microconque (♂)</h4>
+                                <p class="text-sm text-gray-400">Petite taille, ouverture simple, moins d'ornementation</p>
+                            </div>
+                            <div class="bg-slate-800/50 p-4 rounded-lg text-center">
+                                <h4 class="font-bold text-pink-300 mb-2">Macroconque (♀)</h4>
+                                <p class="text-sm text-gray-400">Grande taille, ouverture élargie, tubercules développés</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4 italic">Important pour la taxonomie : éviter de décrire ces morphotypes comme espèces distinctes.</p>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <img src="https://kimi-web-img.moonshot.cn/img/conchsoc.org/44d2341a53c884724e1a88951378cf8a18d74233.jpg" 
+                         alt="Dimorphisme microconque macroconque" 
+                         class="w-full rounded-2xl shadow-2xl border border-purple-500/30">
+                    <div class="absolute -bottom-6 -left-6 bg-slate-800 p-4 rounded-lg border border-purple-500/30 shadow-xl max-w-xs">
+                        <p class="text-sm text-gray-300">Le dimorphisme sexuel est crucial pour comprendre la variabilité intraspécifique et éviter les surdescriptions taxonomiques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Modes de Vie -->
+    <section id="ecologie" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold text-yellow-400 mb-4">Modes de Vie et Adaptations</h2>
+                <p class="text-xl text-gray-400">Physiologie et écologie des ammonites</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="glass-panel rounded-2xl p-6 hover:bg-slate-800/80 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-blue-500/20 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-blue-300 mb-3">Flottabilité</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Contrôle hydrostatique via le phragmocône. Le siphon permet l'osmose active pour ajuster la quantité de liquide 
+                        dans les chambres, modifiant la densité globale pour la migration verticale dans la colonne d'eau.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 hover:bg-slate-800/80 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-green-300 mb-3">Locomotion</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Propulsion par jet d'eau (siphon hyponome) comme les nautiles et céphalopodes actuels. 
+                        Formes oxycones (discoidales) = nage rapide et manœuvrable. Formes hétéromorphes = dérive passive ou station debout.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 hover:bg-slate-800/80 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-red-300 mb-3">Alimentation</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Prédateurs carnivores/piscivores. Tentacules capturant proies vers la cavité buccale munie d'un bec corné (rhyncholite). 
+                        Analyses isotopiques (δ<sup>13</sup>C, δ<sup>18</sup>O) confirment un régime prédateur de haut niveau trophique.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Hydrodynamique -->
+            <div class="glass-panel rounded-2xl p-8 bg-gradient-to-br from-slate-800 to-slate-900">
+                <h3 class="font-cinzel text-2xl font-bold text-center text-yellow-300 mb-8">Adaptations Hydrodynamiques</h3>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold">A</div>
+                            <div>
+                                <h4 class="font-bold text-blue-300">Forme Discoidale (Oxycone)</h4>
+                                <p class="text-sm text-gray-400">Section en croix comprimée, bords étroits. Faible traînée, stabilité directionnelle élevée.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">B</div>
+                            <div>
+                                <h4 class="font-bold text-purple-300">Forme Hétéromorphe</h4>
+                                <p class="text-sm text-gray-400">Baculites (droite), Turrilites (hélicoïdale). Instables pour la nage active, mode de vie planctonique ou dérivant.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold">C</div>
+                            <div>
+                                <h4 class="font-bold text-green-300">Ornamentation</h4>
+                                <p class="text-sm text-gray-400">Costules, tubercules et épines augmentent la traînée mais peuvent servir de défense contre les prédateurs (mosasaures, requins).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative h-64 bg-slate-900 rounded-xl overflow-hidden border border-slate-700">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="w-32 h-32 mx-auto mb-4 relative">
+                                    <div class="absolute inset-0 border-4 border-blue-500/30 rounded-full animate-ping"></div>
+                                    <div class="absolute inset-4 border-4 border-blue-500/50 rounded-full"></div>
+                                    <div class="absolute inset-0 flex items-center justify-center text-4xl">🌊</div>
+                                </div>
+                                <p class="text-sm text-gray-400">Simulation écoulement eau</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Évolution -->
+    <section id="evolution" class="py-20 bg-slate-900/50 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-yellow-900/10 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold text-yellow-400 mb-4">Évolution à travers les Temps Géologiques</h2>
+                <p class="text-xl text-gray-400">De l'origine à l'extinction : 350 millions d'années d'histoire</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="max-w-4xl mx-auto">
+                <div class="timeline-item mb-12">
+                    <div class="glass-panel rounded-2xl p-6 ml-4 hover:bg-slate-800/80 transition-all">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-cinzel text-2xl font-bold text-green-400">Dévonien (± 400 Ma)</h3>
+                            <span class="px-3 py-1 bg-green-900/50 rounded-full text-xs text-green-300 border border-green-500/30">Origine</span>
+                        </div>
+                        <p class="text-gray-300 mb-3">
+                            Apparition à partir des Bactritida (formes orthocones). Premières ammonites avec sutures goniatitiques simples. 
+                            Coquilles planispirales primitives.
+                        </p>
+                        <div class="flex space-x-2">
+                            <span class="text-xs bg-slate-700 px-2 py-1 rounded text-gray-400">Sutures simples</span>
+                            <span class="text-xs bg-slate-700 px-2 py-1 rounded text-gray-400">Petite taille</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item mb-12">
+                    <div class="glass-panel rounded-2xl p-6 ml-4 hover:bg-slate-800/80 transition-all">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-cinzel text-2xl font-bold text-yellow-400">Carbonifère-Permien</h3>
+                            <span class="px-3 py-1 bg-yellow-900/50 rounded-full text-xs text-yellow-300 border border-yellow-500/30">Diversification</span>
+                        </div>
+                        <p class="text-gray-300 mb-3">
+                            Radiation des goniatites. Extinction massive de la fin du Permien (± 252 Ma) élimine la majorité des lignées.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item mb-12">
+                    <div class="glass-panel rounded-2xl p-6 ml-4 hover:bg-slate-800/80 transition-all border-2 border-yellow-500/30 shadow-lg shadow-yellow-500/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-cinzel text-2xl font-bold text-orange-400">Jurassique (Âge d'Or)</h3>
+                            <span class="px-3 py-1 bg-orange-900/50 rounded-full text-xs text-orange-300 border border-orange-500/30">Radiation majeure</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Explosion morphologique des Ammonitina. Sutures ammonitiques complexes, grande taille, ornementation élaborée. 
+                            Distribution mondiale en milieux épicontinentaux.
+                        </p>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-slate-800/50 p-2 rounded">
+                                <p class="text-xs text-gray-500">Formes</p>
+                                <p class="text-sm font-bold text-orange-300">Discoidales</p>
+                            </div>
+                            <div class="bg-slate-800/50 p-2 rounded">
+                                <p class="text-xs text-gray-500">Taille</p>
+                                <p class="text-sm font-bold text-orange-300">Jusqu'à 2m</p>
+                            </div>
+                            <div class="bg-slate-800/50 p-2 rounded">
+                                <p class="text-xs text-gray-500">Sutures</p>
+                                <p class="text-sm font-bold text-orange-300">Complexes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item mb-12">
+                    <div class="glass-panel rounded-2xl p-6 ml-4 hover:bg-slate-800/80 transition-all">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-cinzel text-2xl font-bold text-purple-400">Crétacé</h3>
+                            <span class="px-3 py-1 bg-purple-900/50 rounded-full text-xs text-purple-300 border border-purple-500/30">Innovation</span>
+                        </div>
+                        <p class="text-gray-300 mb-3">
+                            Apparition des formes hétéromorphes (Ancyloceratina) : Baculites, Scaphites, Nipponites. 
+                            Nouvelles stratégies écologiques (planctonisme, dérive).
+                        </p>
+                        <img src="https://kimi-web-img.moonshot.cn/img/i0.wp.com/cda3df67574e2b8c21a4f51c40bdd354f315f761.jpg" 
+                             alt="Nipponites" 
+                             class="w-32 h-32 object-contain mt-3 rounded bg-slate-800/50 p-2">
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="glass-panel rounded-2xl p-6 ml-4 bg-red-900/20 border-red-500/30 hover:bg-red-900/30 transition-all">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-cinzel text-2xl font-bold text-red-400">Extinction K-Pg (66 Ma)</h3>
+                            <span class="px-3 py-1 bg-red-900/50 rounded-full text-xs text-red-300 border border-red-500/30">Fin</span>
+                        </div>
+                        <p class="text-gray-300 mb-3">
+                            Disparition totale à la limite Crétacé-Paléogène. Impact de Chicxulub + activité volcanique (Trapps du Deccan). 
+                            Effondrement des chaînes trophiques et acidification affectant les stades larvaires planctoniques.
+                        </p>
+                        <div class="mt-4 p-3 bg-red-950/30 rounded border border-red-500/20">
+                            <p class="text-sm text-red-200">
+                                <strong>Survivants :</strong> Les nautiloïdes (Nautilidae) survivent, probablement grâce à des stratégies 
+                                reproductives différentes (œufs benthiques vs planctoniques chez les ammonites).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Biostratigraphie -->
+    <section id="biostrat" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold text-yellow-400 mb-4">Biostratigraphie</h2>
+                <p class="text-xl text-gray-400">Fossiles stratigraphiques de référence pour le Jurassique et le Crétacé</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 mb-12">
+                <div class="lg:col-span-2 glass-panel rounded-2xl p-8">
+                    <h3 class="font-cinzel text-2xl font-bold text-blue-300 mb-6">Pourquoi les ammonites ?</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-blue-200">Abondance</h4>
+                                    <p class="text-sm text-gray-400">Présents dans la plupart des sédiments marins du Mésozoïque</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-blue-200">Distribution mondiale</h4>
+                                    <p class="text-sm text-gray-400">Permet les corrélations intercontinentales</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-blue-200">Évolution rapide</h4>
+                                    <p class="text-sm text-gray-400">Durée de vie d'espèce courte (1-3 Ma), résolution temporelle élevée</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0">4</div>
+                                <div>
+                                    <h4 class="font-bold text-blue-200">Faciès variés</h4>
+                                    <p class="text-sm text-gray-400">Trouvés dans plusieurs types de sédiments</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-8 bg-gradient-to-br from-yellow-900/20 to-slate-900">
+                    <h3 class="font-cinzel text-xl font-bold text-yellow-300 mb-4">Zones Ammonitiques</h3>
+                    <p class="text-sm text-gray-300 mb-4">Subdivisions des étages basées sur la succession d'espèces d'ammonites.</p>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center p-2 bg-slate-800/50 rounded">
+                            <span class="text-sm text-gray-300">Résolution</span>
+                            <span class="text-sm font-bold text-yellow-400">0.5 - 2 Ma</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 bg-slate-800/50 rounded">
+                            <span class="text-sm text-gray-300">Précision</span>
+                            <span class="text-sm font-bold text-yellow-400">Très haute</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Taxons Clés -->
+            <h3 class="font-cinzel text-2xl font-bold text-center text-yellow-300 mb-8">Taxons-clés par Intervalle Stratigraphique</h3>
+            <div class="biozone-grid">
+                <div class="glass-panel rounded-xl p-6 border-t-4 border-green-500 hover:transform hover:scale-105 transition-all">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-bold text-green-400">Trias-Jurassique</h4>
+                        <span class="text-xs bg-green-900/50 px-2 py-1 rounded">T-J</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                            <span><em>Psiloceras</em> (Planorbis Zone)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                            <span><em>Dactylioceras</em> (Jurassique inf.)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel rounded-xl p-6 border-t-4 border-yellow-500 hover:transform hover:scale-105 transition-all">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-bold text-yellow-400">Jurassique Moyen</h4>
+                        <span class="text-xs bg-yellow-900/50 px-2 py-1 rounded">Bajocien-Bathonien</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                            <span><em>Hildoceras</em> (Zones à Hildoceras)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                            <span><em>Leioceras</em> (Bajocien inf.)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel rounded-xl p-6 border-t-4 border-orange-500 hover:transform hover:scale-105 transition-all">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-bold text-orange-400">Jurassique Supérieur</h4>
+                        <span class="text-xs bg-orange-900/50 px-2 py-1 rounded">Oxfordien-Tithonien</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-orange-500 rounded-full"></span>
+                            <span><em>Perisphinctes</em> (Oxfordien)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-orange-500 rounded-full"></span>
+                            <span><em>Hybonoticeras</em> (Tithonien)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel rounded-xl p-6 border-t-4 border-purple-500 hover:transform hover:scale-105 transition-all">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-bold text-purple-400">Crétacé Supérieur</h4>
+                        <span class="text-xs bg-purple-900/50 px-2 py-1 rounded">Campanien-Maastrichtien</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+                            <span><em>Baculites</em> (Hétéromorphe)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+                            <span><em>Scaphites</em> (Hétéromorphe)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+                            <span><em>Turrilites</em> (Hétéromorphe)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="py-20 bg-gradient-to-t from-slate-900 to-slate-800">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="font-cinzel text-4xl font-bold text-yellow-400 mb-8">Synthèse</h2>
+            <div class="glass-panel rounded-2xl p-8 text-left space-y-6">
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    Les ammonites représentent l'un des groupes de fossiles les plus importants pour la compréhension de l'évolution 
+                    des céphalopodes et la stratigraphie du Mésozoïque. Leur combinaison unique de <strong>coquille cloisonnée complexe</strong>, 
+                    de <strong>sutures élaborées</strong> et de <strong>grande variabilité morphologique</strong> témoigne d'une 
+                    radiation évolutive exceptionnelle adaptée à de nombreuses niches écologiques marines.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-4 my-8">
+                    <div class="text-center p-4 bg-slate-800/50 rounded-lg">
+                        <div class="text-3xl font-bold text-yellow-400 mb-2">350 Ma</div>
+                        <div class="text-sm text-gray-400">D'histoire évolutive</div>
+                    </div>
+                    <div class="text-center p-4 bg-slate-800/50 rounded-lg">
+                        <div class="text-3xl font-bold text-yellow-400 mb-2">10,000+</div>
+                        <div class="text-sm text-gray-400">Espèces décrites</div>
+                    </div>
+                    <div class="text-center p-4 bg-slate-800/50 rounded-lg">
+                        <div class="text-3xl font-bold text-yellow-400 mb-2">Zonations</div>
+                        <div class="text-sm text-gray-400">Résolution stratigraphique</div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-700 pt-6">
+                    <h3 class="font-cinzel text-xl font-bold text-yellow-300 mb-4">Perspectives de Recherche</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-yellow-500">→</span>
+                            <span>Biomécanique des sutures : relation structure-résistance mécanique</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-yellow-500">→</span>
+                            <span>Isotopie stable (δ<sup>18</sup>O, δ<sup>13</sup>C) pour la reconstruction des paléoenvironnements</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-yellow-500">→</span>
+                            <span>Ontogénie et modèles de croissance : implications pour la systématique</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-yellow-500">→</span>
+                            <span>Mécanismes de l'extinction K-Pg : comparaison avec les survivants (nautiles, bélemnites)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 text-gray-500 text-sm">
+                <p>Présentation basée sur les données paléontologiques actuelles • Images : Domaine public et Fair Use</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.getElementById('parallaxBg');
+            parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Interactive feature highlighting
+        function highlightFeature(feature) {
+            const features = {
+                'phragmocone': 'Le phragmocône constitue la partie interne de la coquille, divisée en chambres par les septa.',
+                'septa': 'Les septa sont des cloisons minéralisées qui séparent les chambres gazeuses et assurent la résistance structurale.',
+                'siphon': 'Le siphon est un tube organique qui traverse les chambres et régule la flottabilité par osmose.'
+            };
+            
+            // Simple alert for demonstration - could be replaced with a modal or tooltip
+            console.log(features[feature]);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-panel').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
